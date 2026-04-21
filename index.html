@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>COVID-19 Data Analysis Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Mulish:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <div class="virus-icon">🦠</div>
+        <div>
+          <h1 class="title">COVID-19 Dashboard</h1>
+          <p class="subtitle">Global Data Analysis &amp; Visualization</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <select id="country-select" class="country-select">
+          <option value="Global">🌍 Global</option>
+          <option value="India">🇮🇳 India</option>
+          <option value="USA">🇺🇸 USA</option>
+          <option value="Brazil">🇧🇷 Brazil</option>
+          <option value="UK">🇬🇧 UK</option>
+          <option value="Russia">🇷🇺 Russia</option>
+        </select>
+        <span class="last-updated" id="last-updated">Last updated: 2025</span>
+      </div>
+    </header>
+
+    <!-- STAT CARDS -->
+    <section class="stats-grid">
+      <div class="stat-card confirmed">
+        <div class="stat-icon">🔬</div>
+        <div class="stat-info">
+          <p class="stat-label">Total Confirmed</p>
+          <p class="stat-number" id="total-confirmed">--</p>
+          <p class="stat-change" id="confirmed-change">--</p>
+        </div>
+      </div>
+      <div class="stat-card recovered">
+        <div class="stat-icon">💚</div>
+        <div class="stat-info">
+          <p class="stat-label">Total Recovered</p>
+          <p class="stat-number" id="total-recovered">--</p>
+          <p class="stat-change" id="recovered-change">--</p>
+        </div>
+      </div>
+      <div class="stat-card deaths">
+        <div class="stat-icon">💀</div>
+        <div class="stat-info">
+          <p class="stat-label">Total Deaths</p>
+          <p class="stat-number" id="total-deaths">--</p>
+          <p class="stat-change" id="deaths-change">--</p>
+        </div>
+      </div>
+      <div class="stat-card active">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-info">
+          <p class="stat-label">Active Cases</p>
+          <p class="stat-number" id="total-active">--</p>
+          <p class="stat-change" id="active-change">--</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARTS ROW 1 -->
+    <section class="charts-row">
+      <div class="chart-card wide">
+        <div class="chart-header">
+          <h3>📈 Time-Series: Case Growth Over Time</h3>
+          <div class="chart-legend">
+            <span class="legend-dot confirmed-dot"></span> Confirmed
+            <span class="legend-dot recovered-dot"></span> Recovered
+            <span class="legend-dot deaths-dot"></span> Deaths
+          </div>
+        </div>
+        <canvas id="lineChart" height="100"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>🍩 Case Distribution</h3>
+        </div>
+        <canvas id="donutChart" height="200"></canvas>
+      </div>
+    </section>
+
+    <!-- CHARTS ROW 2 -->
+    <section class="charts-row">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>📊 Monthly New Cases</h3>
+        </div>
+        <canvas id="barChart" height="200"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>🌍 Top 5 Countries Comparison</h3>
+        </div>
+        <canvas id="countryChart" height="200"></canvas>
+      </div>
+    </section>
+
+    <!-- REGIONAL TABLE -->
+    <section class="table-section">
+      <div class="table-card">
+        <div class="table-header">
+          <h3>📋 Regional Data Summary</h3>
+          <input type="text" id="search-table" placeholder="🔍 Search country..." class="table-search"/>
+        </div>
+        <div class="table-wrapper">
+          <table id="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Country</th>
+                <th>Confirmed</th>
+                <th>Recovered</th>
+                <th>Deaths</th>
+                <th>Recovery Rate</th>
+                <th>Fatality Rate</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Built by <strong>Pramod Soni</strong> &nbsp;|&nbsp; Data Source: Johns Hopkins University (Simulated Dataset) &nbsp;|&nbsp; Tools: HTML, CSS, JavaScript, Chart.js
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
